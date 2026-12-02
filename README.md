@@ -1,80 +1,31 @@
-# 🍌 BananaQuest - Fullstack Math Puzzle Game
+# Banana Challenge
 
-A modern, animated full-stack math puzzle game built on the **Marc Conrad Banana API** (`https://marcconrad.com/uob/banana/api.php`), featuring an anti-cheat server proxy, dynamic MySQL persistence, 3-step progressive hints, live leaderboards, customizable player profiles, and vibration/shake animations.
+This is the new version of Banana Challenge, a full-stack puzzle game built with React, Express, and MongoDB. Players can create an account, solve Banana API puzzles, collect points, review their recent games, and compare scores on a leaderboard. An administrator can view aggregate game statistics and recent members.
 
----
+## Requirements
 
-## 🌟 Key Highlights
+- Node.js 18 or newer
+- MongoDB (local or hosted)
 
-- **🔒 Zero Data Leak Anti-Cheat**: The raw Banana API includes both the puzzle image and the plain-text answer. To prevent client inspection and cheating, our Node.js backend proxies all requests, securely seals the answer in session storage, and only delivers the puzzle image and an encrypted round token to the frontend. Verification occurs 100% server-side.
-- **✨ Dynamic Animations & Vibration**:
-  - **Mistake**: Triggers a rapid CSS vibration shake (`@keyframes gameShake`), hardware haptic pulse, and a `-20` penalty indicator.
-  - **Success**: Triggers full-screen confetti bursts, floating gold points badges (`+150 pts`), a green glow pulse, and celebratory audio.
-- **💡 3-Step Progressive Hint Assistant**:
-  - **Step 1**: Parity & Range (Even/Odd, between 0–4 or 5–9) *(-15 pts)*
-  - **Step 2**: Math Bounds & Multiples (divisibility, prime/square traits) *(-25 pts)*
-  - **Step 3 (50/50)**: Narrows the solution down to exactly 2 digits *(-40 pts)*
-- **🏆 Dynamic MySQL Leaderboard**: Live database rankings for **Top Scorers**, **Longest Streaks**, and **Recent Wins** (Zero hardcoding).
-- **👤 Player Profile & Avatars**: Career statistics (accuracy %, streaks, games played) with 8 customizable avatars (*Banana Hero*, *Monkey King*, *Detective Ape*, *Golden Banana*, etc.).
-- **🔐 JWT Authentication**: Passwords hashed with `bcryptjs`. Guests must register/login to play and record high scores.
+## Run locally
 
----
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env` and set `MONGODB_URI` and a long random `JWT_SECRET`.
+3. Start MongoDB, then run `npm run dev`.
+4. Open `http://localhost:5173`.
 
-## 🛠️ Tech Stack
+Run the automated tests with `npm test`; create a production frontend bundle with `npm run build`. In production, set `NODE_ENV=production` and serve the built app and API from the same origin with `npm start`.
 
-- **Frontend**: React 18, Vite, Tailwind CSS, Lucide Icons, Canvas Confetti, Web Audio API
-- **Backend**: Node.js, Express.js, JWT, bcryptjs, Axios
-- **Database**: MySQL 8.0 (`mysql2/promise`) with automatic resilient fallback
+## Features
 
----
+- Passwords are hashed with bcrypt; authentication uses a signed, HTTP-only cookie.
+- Puzzle answers are stored server-side and never returned to the browser.
+- Each puzzle is single-use and expires after 15 minutes; a correct answer earns 100 points.
+- Protected player history, leaderboard, and role-protected admin statistics.
+- Helmet security headers, JSON size limits, and rate limits on authentication and gameplay endpoints.
 
-## 🚀 Getting Started
+To grant administrator access, set the `role` field of the chosen user document to `admin` in MongoDB. Registration never accepts or assigns a role.
 
-### 1. Prerequisites
-- Node.js (v18+)
-- MySQL Server (Optional: default settings will auto-connect or use local storage)
+## Banana API dependency
 
-### 2. Quick Run (1-Click on Windows)
-Simply double-click:
-```
-start-game.bat
-```
-*(Or run `Start-Banana-Game.bat` from your Desktop)*
-
-### 3. Manual Start
-#### Backend:
-```bash
-cd backend
-npm install
-npm start
-```
-*Backend runs on `http://localhost:5000`*
-
-#### Frontend:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-*Frontend runs on `http://localhost:5173`*
-
----
-
-## 📜 API Documentation
-
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :---: |
-| `POST` | `/api/auth/register` | Register new user account | No |
-| `POST` | `/api/auth/login` | Login and receive JWT token | No |
-| `GET` | `/api/auth/me` | Fetch active user credentials | Yes |
-| `POST` | `/api/game/start` | Start round & proxy Banana puzzle (Anti-cheat) | Yes |
-| `POST` | `/api/game/hint` | Request 3-step hint with point deductions | Yes |
-| `POST` | `/api/game/submit` | Validate answer, award points or trigger shake | Yes |
-| `GET` | `/api/leaderboard` | Get live rankings (score, streak, recent) | No |
-| `GET` | `/api/user/profile` | Get career stats & match history | Yes |
-| `PUT` | `/api/user/avatar` | Update player character avatar | Yes |
-
----
-
-## 📄 License
-MIT License
+Puzzles come from the [Banana Game API](https://marcconrad.com/uob/banana/doc.php). The API documentation says it is provided as-is, may be discontinued without notice, and must not be used for commercial applications. This project is an academic demonstration. If the external service is unavailable, the app reports the error and does not fabricate a puzzle.
