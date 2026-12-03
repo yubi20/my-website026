@@ -2,6 +2,14 @@
 
 This is the new version of Banana Challenge, a full-stack puzzle game built with React, Express, and MongoDB. Players can create an account, solve Banana API puzzles, collect points, review their recent games, and compare scores on a leaderboard. An administrator can view aggregate game statistics and recent members.
 
+## AI and external code
+
+I used GitHub Copilot while writing this project and I cannot list every place
+where it helped. Treat any file in `client/` and `server/` as possibly containing
+Copilot-assisted code. I reviewed and tested the code myself.
+
+The puzzle data comes from the Banana API (Marc Conrad's web service).
+
 ## Requirements
 
 - Node.js 18 or newer
